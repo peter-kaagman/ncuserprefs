@@ -9,6 +9,11 @@ use OCP\AppFramework\Bootstrap\IBootContext;
 use OCP\AppFramework\Bootstrap\IBootstrap;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
 
+use OCP\User\Events\UserFirstTimeLoggedInEvent;
+use OCP\User\Events\PostLoginEvent;
+use OCA\NcUserPrefs\Listener\FirstLoginListener;
+use OCA\NcUserPrefs\Listener\PostLoginListener;
+
 class Application extends App implements IBootstrap {
 	public const APP_ID = 'ncuserprefs';
 
@@ -18,6 +23,15 @@ class Application extends App implements IBootstrap {
 	}
 
 	public function register(IRegistrationContext $context): void {
+		$context->registerEventListener(
+			UserFirstTimeLoggedInEvent::class,
+			FirstLoginListener::class
+		);
+
+		$context->registerEventListener(
+			PostLoginEvent::class,
+			PostLoginListener::class
+		);
 	}
 
 	public function boot(IBootContext $context): void {
