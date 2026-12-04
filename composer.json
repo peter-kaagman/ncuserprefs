@@ -1,10 +1,6 @@
 {
 	"name": "nextcloud/ncuserprefs",
-	"description": "UserPrefs allows Nextcloud administrators to centrally define default and enforced user preferences.
-
-Preferences can be initialized at first login or enforced at every login, ensuring consistent configuration across user accounts.
-
-The app is application-agnostic and uses the native Nextcloud configuration API.",
+	"description": "Centrally manage default and enforced Nextcloud user preferences.",
 	"license": "AGPL-3.0-or-later",
 	"authors": [
 		{
