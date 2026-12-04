@@ -7,14 +7,12 @@ namespace OCA\NcUserPrefs\Listener;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
 use OCP\User\Events\UserFirstTimeLoggedInEvent;
-use OCP\IConfig;
-use Psr\Log\LoggerInterface;
+use OCA\NcUserPrefs\Service\UserPrefsService;
 
 class FirstLoginListener implements IEventListener {
 
     public function __construct(
-        private LoggerInterface $logger,
-        private IConfig $config
+        private UserPrefsService $userPrefsService
     ) {
     }
 
@@ -23,17 +21,9 @@ class FirstLoginListener implements IEventListener {
             return;
         }
 
-        $uid = $event->getUser()->getUID();
-
-        $this->config->setUserValue(
-            $uid,
-            'photos',
-            'photosSourceFolders',
-            '["/Publicatie"]'
-        );
-
-        $this->logger->warning(
-            'NcUserPrefs: Photos preference initialized for ' . $uid
+        $this->userPrefsService->apply(
+            $event->getUser()->getUID(),
+            'initialize'
         );
     }
 }
