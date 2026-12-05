@@ -9,7 +9,7 @@
 Preferences can be initialized at first login or enforced at every login, ensuring consistent configuration across user accounts.
 
 The app is application-agnostic and uses the native Nextcloud configuration API.</description>
-	<version>0.0.1</version>
+	<version>0.1.0</version>
 	<licence>AGPL-3.0-or-later</licence>
 	<author mail="prjv.kaagman@gmail.com" homepage="https://mysite.prjv.nl">Peter Kaagman</author>
 	<namespace>NcUserPrefs</namespace>
