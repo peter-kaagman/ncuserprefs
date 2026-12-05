@@ -1,31 +1,115 @@
-# Nc User Prefs
+# NcUserPrefs
 
-A template to get started with Nextcloud app development.
+Centrally manage user preferences in Nextcloud.
 
-## Usage
+NcUserPrefs allows administrators to initialize, provide defaults for, or enforce user preferences through the Nextcloud system configuration.
 
-- To get started easily use the [Appstore App generator](https://apps.nextcloud.com/developer/apps/generate) to
-  dynamically generate an App based on this repository with all the constants prefilled.
-- Alternatively you can use the "Use this template" button on the top of this page to create a new repository based on
-  this repository. Afterwards adjust all the necessary constants like App ID, namespace, descriptions etc.
+## Features
 
-Once your app is ready follow the [instructions](https://nextcloudappstore.readthedocs.io/en/latest/developer.html) to
-upload it to the Appstore, or use the release workflow below.
+- Centrally managed user preferences.
+- Three configuration modes: `initialize`, `default` and `enforce`.
+- Configuration validation and error logging.
+- Support for multiple preferences across different Nextcloud apps.
+- No additional database tables, background jobs or frontend required.
 
-## Releasing to the App Store automatically
+## Configuration
 
-Publishing a GitHub release (tag `v` + the version in `appinfo/info.xml`, e.g. `v1.0.0`) runs
-[`.github/workflows/appstore-build-publish.yml`](.github/workflows/appstore-build-publish.yml).
-This will build the app and publish it to the App Store automatically after being setup. See the [release automation docs](https://docs.nextcloud.com/server/latest/developer_manual/app_publishing_maintenance/release_automation.html) for details.
+Create a file named `ncuserprefs.config.php` in your Nextcloud `config` directory.
 
-## Resources
+```php
+<?php
 
-### Documentation for developers:
+$CONFIG = [
+    'ncuserprefs' => [
+        [
+            'app' => 'photos',
+            'key' => 'photosSourceFolders',
+            'value' => '["/Publicatie"]',
+            'mode' => 'initialize',
+        ],
+    ],
+];
+```
 
-- General documentation and tutorials: https://nextcloud.com/developer
-- Technical documentation: https://docs.nextcloud.com/server/latest/developer_manual
+Each preference requires four fields:
 
-### Help for developers:
+| Field | Description |
+|---|---|
+| `app` | Nextcloud application ID |
+| `key` | User preference key |
+| `value` | Preference value as a string |
+| `mode` | Configuration mode |
 
-- Official community chat: https://cloud.nextcloud.com/call/xs25tz5y
-- Official community forum: https://help.nextcloud.com/c/dev/11
+## Configuration modes
+
+| Mode | Behaviour |
+|---|---|
+| `initialize` | Sets the preference on the user's first login. |
+| `default` | Sets the preference during login if it does not already exist. |
+| `enforce` | Sets the configured preference during login, replacing any existing value. |
+
+The `enforce` mode does not prevent users from changing a preference during their session.
+
+## Examples
+
+### Multiple Photos source folders
+
+```php
+[
+    'app' => 'photos',
+    'key' => 'photosSourceFolders',
+    'value' => '["/Photos","/Publicatie"]',
+    'mode' => 'enforce',
+],
+```
+
+### Photos source folder within a subdirectory
+
+```php
+[
+    'app' => 'photos',
+    'key' => 'photosSourceFolders',
+    'value' => '["/Publicatie/public"]',
+    'mode' => 'default',
+],
+```
+
+## Installation
+
+Place the `ncuserprefs` application directory in your Nextcloud custom apps directory and enable the application:
+
+```bash
+php occ app:enable ncuserprefs
+```
+
+To disable the application:
+
+```bash
+php occ app:disable ncuserprefs
+```
+
+Disabling the application does not revert previously applied preferences.
+
+## Troubleshooting
+
+Configuration and preference errors are reported in the Nextcloud log. Search for `NcUserPrefs` to find relevant messages.
+
+Individual preference errors are handled independently.
+
+## Limitations
+
+- Configuration applies to all users.
+- Only string preferences are currently supported.
+- Preferences are applied through login events, not continuously.
+- The administrator is responsible for selecting valid application IDs, preference keys and values.
+
+## Compatibility
+
+Functionally tested with Nextcloud 35.0.2.2, including authentication through Authentik using OpenID Connect.
+
+## Issues
+
+Report issues at:
+
+https://github.com/peter-kaagman/NcUserPrefs/issues
+
