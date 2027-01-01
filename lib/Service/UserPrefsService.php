@@ -26,7 +26,7 @@ class UserPrefsService {
 		);
 
 		if (!is_array($preferences)) {
-			throw new \ConfigurationException(
+			throw new ConfigurationException(
 				'ncuserprefs configuration must be an array'
 			);
 		}
@@ -82,20 +82,20 @@ class UserPrefsService {
 	}
 	private function validatePreference(mixed $preference): void {
 		if (!is_array($preference)) {
-			throw new \ConfigurationException(
+			throw new ConfigurationException(
 				'Preference must be an array'
 			);
 		}
 
 		foreach (['app', 'key', 'value', 'mode'] as $field) {
 			if (!array_key_exists($field, $preference)) {
-				throw new \ConfiugurationException(
+				throw new ConfigurationException(
 					"Missing required field: $field"
 				);
 			}
 
 			if (!is_string($preference[$field])) {
-				throw new \ConfigurationException(
+				throw new ConfigurationException(
 					"Field '$field' must be a string"
 				);
 			}
@@ -103,7 +103,7 @@ class UserPrefsService {
 
 		foreach (['app', 'key'] as $field) {
 			if (trim($preference[$field]) === '') {
-				throw new \ConfigurationException(
+				throw new ConfigurationException(
 					"Field '$field' must not be empty"
 				);
 			}
@@ -114,7 +114,7 @@ class UserPrefsService {
 			['initialize', 'default', 'enforce'],
 			true
 		)) {
-			throw new \ConfigurationException(
+			throw new ConfigurationException(
 				'Invalid preference mode'
 			);
 		}
