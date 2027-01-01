@@ -52,6 +52,21 @@ The `enforce` mode does not prevent users from changing a preference during thei
 
 ## Examples
 
+### Suggest a dashboard layout
+
+Add this entry to the `ncuserprefs` array to show recommended files, Talk mentions and announcements in that order. Enable the corresponding apps first.
+
+```php
+[
+    'app' => 'dashboard',
+    'key' => 'layout',
+    'value' => 'recommendations,spreed,announcementcenter',
+    'mode' => 'default',
+],
+```
+
+At the next login, users without a saved layout receive this preference. Existing layouts and subsequent edits are preserved. Changing this example later only affects users whose layout is still unset.
+
 ### Multiple Photos source folders
 
 ```php
@@ -104,6 +119,8 @@ Individual preference errors are handled independently.
 - The administrator is responsible for selecting valid application IDs, preference keys and values.
 
 ## Compatibility
+
+Requires Nextcloud 32–35. The app uses `OCP\Config\IUserConfig`, introduced in Nextcloud 32.
 
 Functionally tested with Nextcloud 35.0.2.2, including authentication through Authentik using OpenID Connect.
 

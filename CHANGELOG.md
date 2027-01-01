@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1]
+
+- Build the PHP-only app without installing development tools into the release.
+- Require Nextcloud 32 or later for the user configuration API.
+- Document how to set a dashboard layout while preserving user changes.
+
+## [0.1.0]
+
 ### Added
 
 - First release
