@@ -12,8 +12,10 @@ use OCP\User\Events\UserFirstTimeLoggedInEvent;
 use Psr\Log\LoggerInterface;
 use Throwable;
 
+/** @implements IEventListener<UserFirstTimeLoggedInEvent> */
 class FirstLoginListener implements IEventListener {
 
+	/** @api Instantiated by the Nextcloud container. */
 	public function __construct(
 		private UserPrefsService $userPrefsService,
 		private LoggerInterface $logger,

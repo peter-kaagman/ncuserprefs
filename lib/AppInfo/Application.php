@@ -13,10 +13,11 @@ use OCP\AppFramework\Bootstrap\IRegistrationContext;
 use OCP\User\Events\PostLoginEvent;
 use OCP\User\Events\UserFirstTimeLoggedInEvent;
 
+/** @api Nextcloud app entry point. */
 class Application extends App implements IBootstrap {
 	public const APP_ID = 'ncuserprefs';
 
-	/** @psalm-suppress PossiblyUnusedMethod */
+	/** @api */
 	public function __construct() {
 		parent::__construct(self::APP_ID);
 	}

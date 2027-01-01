@@ -12,6 +12,7 @@ use Throwable;
 
 class UserPrefsService {
 
+	/** @api Instantiated by the Nextcloud container. */
 	public function __construct(
 		private IConfig $config,
 		private IUserConfig $userConfig,
@@ -31,6 +32,7 @@ class UserPrefsService {
 			);
 		}
 
+		/** @psalm-suppress MixedAssignment Each raw configuration entry is validated below. */
 		foreach ($preferences as $preference) {
 			try {
 				$this->validatePreference($preference);
@@ -80,6 +82,7 @@ class UserPrefsService {
 			}
 		}
 	}
+	/** @psalm-assert array{app: string, key: string, value: string, mode: string} $preference */
 	private function validatePreference(mixed $preference): void {
 		if (!is_array($preference)) {
 			throw new ConfigurationException(
