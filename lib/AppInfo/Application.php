@@ -4,15 +4,14 @@ declare(strict_types=1);
 
 namespace OCA\NcUserPrefs\AppInfo;
 
+use OCA\NcUserPrefs\Listener\FirstLoginListener;
+use OCA\NcUserPrefs\Listener\PostLoginListener;
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
 use OCP\AppFramework\Bootstrap\IBootstrap;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
-
-use OCP\User\Events\UserFirstTimeLoggedInEvent;
 use OCP\User\Events\PostLoginEvent;
-use OCA\NcUserPrefs\Listener\FirstLoginListener;
-use OCA\NcUserPrefs\Listener\PostLoginListener;
+use OCP\User\Events\UserFirstTimeLoggedInEvent;
 
 class Application extends App implements IBootstrap {
 	public const APP_ID = 'ncuserprefs';
