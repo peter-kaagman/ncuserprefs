@@ -17,6 +17,7 @@ Preferences are applied at login. No background job or additional database table
 	<website>https://github.com/peter-kaagman/ncuserprefs</website>
 	<bugs>https://github.com/peter-kaagman/NcUserPrefs/issues</bugs>
 	<dependencies>
+		<php min-version="8.2"/>
 		<nextcloud min-version="32" max-version="35"/>
 	</dependencies>
 </info>
